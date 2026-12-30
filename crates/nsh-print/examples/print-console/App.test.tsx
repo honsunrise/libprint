@@ -4,7 +4,7 @@ test("renders interactive thermal print console across receipt, label, raster, a
   const app = await open("./App.tsx", { platform: "linux", width: 1040, height: 720 });
 
   await app.waitFor("text:Thermal Print Console");
-  expect(app.texts().some((line) => line.includes("libprint v0.1.0"))).toBe(true);
+  expect(app.texts().some((line) => line.startsWith("libprint v"))).toBe(true);
   expect(app.texts().some((line) => line === "Active Protocol")).toBe(true);
   expect(app.texts().some((line) => line === "Payload Bytes")).toBe(true);
   expect(app.texts().some((line) => line === "QR Modules")).toBe(true);

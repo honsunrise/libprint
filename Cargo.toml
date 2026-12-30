@@ -4,12 +4,11 @@ resolver = "3"
 
 [package]
 name = "libprint"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.101"
 license = "Apache-2.0"
 description = "Cross-platform printer discovery, pure-Rust IPP 1.1/2.0 client, raw TCP 9100 transport, and ESC/POS, ZPL II, TSPL2, and 1-bit bitmap/QR thermal printing engine"
-homepage = "https://github.com/honsunrise/libprint"
 repository = "https://github.com/honsunrise/libprint"
 keywords = ["ipp", "printer", "escpos", "zpl", "tspl"]
 categories = ["hardware-support", "network-programming"]
@@ -29,7 +28,7 @@ default = []
 nsh = ["dep:nsh-core"]
 
 [dependencies]
-nsh-core = { version = "0.11.1", default-features = false, optional = true }
+nsh-core = { version = "0.12.0", default-features = false, optional = true }
 qrcode = { version = "0.14", default-features = false }
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
