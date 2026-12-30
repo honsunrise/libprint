@@ -1,0 +1,15 @@
+{
+  "name": "nsh-print-console-example",
+  "id": "dev.nsh.print.example.console",
+  "version": "1.0.0",
+  "build": 1,
+  "capabilities": {
+    "windows": true,
+    "application": true
+  },
+  "dependencies": {
+    "nsh-print": {
+      "path": "../.."
+    }
+  }
+}

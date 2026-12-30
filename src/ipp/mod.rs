@@ -1,0 +1,21 @@
+//! Pure-Rust IPP 1.1 / 2.0 (RFC 8010 / 8011) wire codec and HTTP/Unix-socket client.
+
+pub mod client;
+pub mod wire;
+
+pub use client::{
+    DEFAULT_IPP_PORT, DEFAULT_IPP_TIMEOUT_MS, IppEndpoint, execute_ipp_request, ipp_cancel_job, ipp_get_jobs,
+    ipp_get_printer_attributes, ipp_get_printers, ipp_print_job, parse_ipp_uri,
+};
+pub use wire::{
+    IPP_V1_1, IPP_V2_0, IppAttribute, IppAttributeGroup, IppRequest, IppResponse, IppValue, OP_CANCEL_JOB,
+    OP_CUPS_GET_DEFAULT, OP_CUPS_GET_PRINTERS, OP_GET_JOB_ATTRIBUTES, OP_GET_JOBS, OP_GET_PRINTER_ATTRIBUTES,
+    OP_PRINT_JOB, OP_VALIDATE_JOB, RESOLUTION_UNITS_DPCM, RESOLUTION_UNITS_DPI,
+    STATUS_CLIENT_ERROR_BAD_REQUEST, STATUS_CLIENT_ERROR_NOT_FOUND, STATUS_SUCCESSFUL_OK,
+    STATUS_SUCCESSFUL_OK_IGNORED_OR_SUBSTITUTED, TAG_BOOLEAN, TAG_CHARSET, TAG_END_OF_ATTRIBUTES, TAG_ENUM,
+    TAG_EXTENSION, TAG_INTEGER, TAG_JOB_ATTRIBUTES, TAG_KEYWORD, TAG_MIME_MEDIA_TYPE,
+    TAG_NAME_WITHOUT_LANGUAGE, TAG_NATURAL_LANGUAGE, TAG_OCTET_STRING, TAG_OPERATION_ATTRIBUTES,
+    TAG_PRINTER_ATTRIBUTES, TAG_RANGE_OF_INTEGER, TAG_RESOLUTION, TAG_TEXT_WITHOUT_LANGUAGE,
+    TAG_UNSUPPORTED_ATTRIBUTES, TAG_URI, TAG_URI_SCHEME, decode_request, decode_response, encode_request,
+    encode_response, is_success_status, status_code_name,
+};

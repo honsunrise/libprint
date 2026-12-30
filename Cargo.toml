@@ -1,0 +1,51 @@
+[workspace]
+members = [".", "crates/nsh-print"]
+resolver = "3"
+
+[package]
+name = "libprint"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Cross-platform printer discovery, pure-Rust IPP 1.1/2.0 client, raw TCP 9100 transport, and ESC/POS, ZPL II, TSPL2, and 1-bit bitmap/QR thermal printing engine"
+homepage = "https://github.com/honsunrise/libprint"
+repository = "https://github.com/honsunrise/libprint"
+keywords = ["ipp", "printer", "escpos", "zpl", "tspl"]
+categories = ["hardware-support", "network-programming"]
+readme = "README.md"
+exclude = [
+  "crates/*",
+  ".github/*",
+  "devenv.*",
+  ".clippy.toml",
+  ".rustfmt.toml",
+  ".taplo.toml",
+  "rust-toolchain.toml",
+]
+
+[features]
+default = []
+nsh = ["dep:nsh-core"]
+
+[dependencies]
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+qrcode = { version = "0.14", default-features = false }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Printing",
+  "Win32_Security",
+] }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"
